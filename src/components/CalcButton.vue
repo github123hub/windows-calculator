@@ -1,6 +1,7 @@
 <script setup lang="ts">
 defineProps<{
   label: string
+  type?: 'number' | 'operator' | 'function' | 'equals'
 }>()
 
 const emit = defineEmits<{
@@ -9,27 +10,64 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <button class="calc-button" @click="emit('click')">
+  <button
+    class="calc-button"
+    :class="[`calc-button--${type || 'number'}`]"
+    @click="emit('click')"
+  >
     <span class="calc-button__label">{{ label }}</span>
   </button>
 </template>
 
 <style lang="scss" scoped>
 .calc-button {
-  width: 48px;
-  height: 36px;
-  margin: 2px;
+  width: 64px;
+  height: 48px;
   border: none;
   outline: none;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
-  background-color: #e8e8e8;
-  color: #000000;
-  transition: background-color 0.15s ease;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  border-radius: var(--btn-radius);
 
   &:active {
-    background-color: #d0d0d0;
+    transform: scale(0.95);
+  }
+
+  &--number {
+    background-color: var(--btn-number-bg);
+
+    &:hover {
+      background-color: var(--btn-number-hover);
+    }
+  }
+
+  &--operator {
+    background-color: var(--btn-operator-bg);
+
+    &:hover {
+      background-color: var(--btn-operator-hover);
+    }
+  }
+
+  &--function {
+    background-color: var(--btn-function-bg);
+    font-size: 14px;
+
+    &:hover {
+      background-color: var(--btn-operator-hover);
+    }
+  }
+
+  &--equals {
+    background-color: var(--btn-equals-bg);
+    color: #ffffff;
+
+    &:hover {
+      background-color: var(--btn-equals-hover);
+    }
   }
 }
 </style>
