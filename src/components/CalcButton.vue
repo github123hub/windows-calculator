@@ -2,10 +2,14 @@
 defineProps<{
   label: string
 }>()
+
+const emit = defineEmits<{
+  click: []
+}>()
 </script>
 
 <template>
-  <button class="calc-button">
+  <button class="calc-button" @click="emit('click')">
     <span class="calc-button__label">{{ label }}</span>
   </button>
 </template>

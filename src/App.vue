@@ -1,12 +1,18 @@
 <script setup lang="ts">
+import { useCalculator } from './composables/useCalculator'
 import Display from './components/Display.vue'
 import ButtonGrid from './components/ButtonGrid.vue'
+
+const calculator = useCalculator()
 </script>
 
 <template>
   <div id="calculator">
-    <Display :value="'0'" />
-    <ButtonGrid />
+    <Display
+      :value="calculator.displayValue.value"
+      :expression="calculator.expression.value"
+    />
+    <ButtonGrid :calculator="calculator" />
   </div>
 </template>
 
