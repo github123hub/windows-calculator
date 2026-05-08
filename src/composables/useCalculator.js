@@ -100,27 +100,54 @@ export function useCalculator() {
   }
 
   const inputPercent = () => {
-    console.log('inputPercent called')
+    const current = parseFloat(displayValue.value)
+    if (isNaN(current)) return
+    displayValue.value = (current / 100).toString()
   }
 
   const inputSquareRoot = () => {
-    console.log('inputSquareRoot called')
+    const current = parseFloat(displayValue.value)
+    if (isNaN(current)) return
+    if (current < 0) {
+      displayValue.value = 'Error'
+      return
+    }
+    displayValue.value = Math.sqrt(current).toString()
   }
 
   const inputSquare = () => {
-    console.log('inputSquare called')
+    const current = parseFloat(displayValue.value)
+    if (isNaN(current)) return
+    displayValue.value = (current * current).toString()
   }
 
   const inputReciprocal = () => {
-    console.log('inputReciprocal called')
+    const current = parseFloat(displayValue.value)
+    if (isNaN(current)) return
+    if (current === 0) {
+      displayValue.value = 'Error'
+      return
+    }
+    displayValue.value = (1 / current).toString()
   }
 
   const toggleSign = () => {
-    console.log('toggleSign called')
+    const current = displayValue.value
+    if (current === '0' || current === 'Error') return
+    if (current.startsWith('-')) {
+      displayValue.value = current.slice(1)
+    } else {
+      displayValue.value = '-' + current
+    }
   }
 
   const backspace = () => {
-    console.log('backspace called')
+    if (displayValue.value === 'Error' || displayValue.value === '0') return
+    if (displayValue.value.length === 1 || (displayValue.value.length === 2 && displayValue.value.startsWith('-'))) {
+      displayValue.value = '0'
+    } else {
+      displayValue.value = displayValue.value.slice(0, -1)
+    }
   }
 
   return {
