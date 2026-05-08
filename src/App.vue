@@ -18,11 +18,13 @@ const calculator = useCalculator()
 
 <style lang="scss" scoped>
 #calculator {
-  width: 320px;
-  height: 500px;
-  background-color: #f0f0f0;
+  width: 340px;
+  background-color: var(--bg-primary);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
+  margin: 40px auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: var(--font-family);
 }
 </style>

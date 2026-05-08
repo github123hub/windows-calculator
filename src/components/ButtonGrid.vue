@@ -137,9 +137,12 @@ const row6Buttons = [
 .button-grid {
   display: flex;
   flex-direction: column;
+  gap: var(--btn-gap);
+  padding: 8px;
 }
 
 .button-row {
   display: flex;
+  gap: var(--btn-gap);
 }
 </style>

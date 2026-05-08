@@ -24,6 +24,7 @@
 html, body {
   height: 100%;
   font-family: var(--font-family);
+  background-color: #e6e6e6;
 }
 
 #app {
@@ -31,5 +32,4 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #f5f5f5;
 }

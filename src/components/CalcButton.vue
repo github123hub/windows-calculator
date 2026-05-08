@@ -31,6 +31,7 @@ const emit = defineEmits<{
   color: var(--text-color);
   font-family: var(--font-family);
   border-radius: var(--btn-radius);
+  transition: all 0.1s ease;
 
   &:active {
     transform: scale(0.95);
