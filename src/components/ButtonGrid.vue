@@ -2,6 +2,7 @@
 import CalcButton from './CalcButton.vue'
 
 const memoryButtons = ['MC', 'MR', 'M+', 'M-', 'MS', 'Mv']
+const advancedButtons = ['%', '√', 'x²', '¹/x', 'CE', 'C']
 </script>
 
 <template>
@@ -9,7 +10,14 @@ const memoryButtons = ['MC', 'MR', 'M+', 'M-', 'MS', 'Mv']
     <div class="button-row">
       <CalcButton
         v-for="(label, index) in memoryButtons"
-        :key="index"
+        :key="'memory-' + index"
+        :label="label"
+      />
+    </div>
+    <div class="button-row">
+      <CalcButton
+        v-for="(label, index) in advancedButtons"
+        :key="'advanced-' + index"
         :label="label"
       />
     </div>
