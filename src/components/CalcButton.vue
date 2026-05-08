@@ -1,68 +1,31 @@
 <script setup lang="ts">
 defineProps<{
   label: string
-  type?: 'number' | 'operator' | 'function' | 'equals'
 }>()
 </script>
 
 <template>
-  <button
-    class="calc-button"
-    :class="[`calc-button--${type || 'number'}`]"
-  >
+  <button class="calc-button">
     <span class="calc-button__label">{{ label }}</span>
   </button>
 </template>
 
 <style lang="scss" scoped>
 .calc-button {
-  width: 80px;
-  height: 64px;
+  width: 48px;
+  height: 36px;
+  margin: 2px;
   border: none;
   outline: none;
   cursor: pointer;
-  font-size: 24px;
+  font-size: 14px;
   font-weight: 500;
+  background-color: #e8e8e8;
+  color: #000000;
   transition: background-color 0.15s ease;
 
   &:active {
-    transform: scale(0.98);
-  }
-
-  &--number {
-    background-color: #3c3c3c;
-    color: #ffffff;
-
-    &:hover {
-      background-color: #4c4c4c;
-    }
-  }
-
-  &--function {
-    background-color: #6b6b6b;
-    color: #ffffff;
-
-    &:hover {
-      background-color: #7b7b7b;
-    }
-  }
-
-  &--operator {
-    background-color: #ff9f0a;
-    color: #ffffff;
-
-    &:hover {
-      background-color: #ffa92a;
-    }
-  }
-
-  &--equals {
-    background-color: #ff9f0a;
-    color: #ffffff;
-
-    &:hover {
-      background-color: #ffa92a;
-    }
+    background-color: #d0d0d0;
   }
 }
 </style>
