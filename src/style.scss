@@ -1,3 +1,20 @@
+:root {
+  --bg-primary: #f0f0f0;
+  --display-bg: #ffffff;
+  --btn-number-bg: #fafafa;
+  --btn-number-hover: #e0e0e0;
+  --btn-operator-bg: #e0e0e0;
+  --btn-operator-hover: #c0c0c0;
+  --btn-equals-bg: #0078d4;
+  --btn-equals-hover: #106ebe;
+  --btn-function-bg: #e0e0e0;
+  --text-color: #000000;
+  --font-family: 'Segoe UI', system-ui, sans-serif;
+  --btn-radius: 4px;
+  --btn-gap: 2px;
+  --border-color: #e0e0e0;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +23,7 @@
 
 html, body {
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family);
 }
 
 #app {
