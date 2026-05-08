@@ -4,18 +4,19 @@ import ButtonGrid from './components/ButtonGrid.vue'
 </script>
 
 <template>
-  <div class="calculator">
-    <Display />
+  <div id="calculator">
+    <Display :value="'0'" />
     <ButtonGrid />
   </div>
 </template>
 
 <style lang="scss" scoped>
-.calculator {
+#calculator {
   width: 320px;
-  background-color: #1c1c1c;
+  height: 500px;
+  background-color: #f0f0f0;
   border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
 }
 </style>
