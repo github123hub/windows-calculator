@@ -44,12 +44,59 @@ export function useCalculator() {
     waitingForOperand.value = false
   }
 
-  const inputOperator = (op) => {
-    console.log('inputOperator called with:', op)
+  const calculate = (firstOperand, secondOperand, operator) => {
+    const first = parseFloat(firstOperand)
+    const second = parseFloat(secondOperand)
+
+    if (isNaN(first) || isNaN(second)) {
+      return 'Error'
+    }
+
+    switch (operator) {
+      case '+':
+        return (first + second).toString()
+      case '-':
+        return (first - second).toString()
+      case '×':
+        return (first * second).toString()
+      case '÷':
+        if (second === 0) {
+          return 'Error'
+        }
+        return (first / second).toString()
+      default:
+        return secondOperand
+    }
   }
 
-  const calculate = () => {
-    console.log('calculate called')
+  const inputOperator = (op) => {
+    const inputValue = displayValue.value
+
+    if (previousValue.value !== null && !waitingForOperand.value) {
+      const result = calculate(previousValue.value, inputValue, currentOperator.value)
+      displayValue.value = result
+      previousValue.value = result
+      expression.value = `${previousValue.value} ${op}`
+    } else {
+      previousValue.value = inputValue
+      expression.value = `${inputValue} ${op}`
+    }
+
+    currentOperator.value = op
+    waitingForOperand.value = true
+  }
+
+  const performCalculation = () => {
+    if (previousValue.value === null || currentOperator.value === null) {
+      return
+    }
+
+    const result = calculate(previousValue.value, displayValue.value, currentOperator.value)
+    displayValue.value = result
+    expression.value = ''
+    previousValue.value = null
+    currentOperator.value = null
+    waitingForOperand.value = true
   }
 
   const inputPercent = () => {
@@ -87,7 +134,7 @@ export function useCalculator() {
     clearAll,
     clearEntry,
     inputOperator,
-    calculate,
+    performCalculation,
     inputPercent,
     inputSquareRoot,
     inputSquare,
