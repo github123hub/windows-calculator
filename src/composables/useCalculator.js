@@ -8,19 +8,40 @@ export function useCalculator() {
   const waitingForOperand = ref(false)
 
   const inputDigit = (num) => {
-    console.log('inputDigit called with:', num)
+    if (waitingForOperand.value) {
+      displayValue.value = num.toString()
+      waitingForOperand.value = false
+    } else {
+      if (displayValue.value === '0' && num !== '.') {
+        displayValue.value = num.toString()
+      } else if (displayValue.value.length < 15) {
+        displayValue.value += num
+      }
+    }
   }
 
   const inputDecimal = () => {
-    console.log('inputDecimal called')
+    if (waitingForOperand.value) {
+      displayValue.value = '0.'
+      waitingForOperand.value = false
+      return
+    }
+    if (!displayValue.value.includes('.')) {
+      displayValue.value += '.'
+    }
   }
 
   const clearAll = () => {
-    console.log('clearAll called')
+    displayValue.value = '0'
+    expression.value = ''
+    currentOperator.value = null
+    previousValue.value = null
+    waitingForOperand.value = false
   }
 
   const clearEntry = () => {
-    console.log('clearEntry called')
+    displayValue.value = '0'
+    waitingForOperand.value = false
   }
 
   const inputOperator = (op) => {
